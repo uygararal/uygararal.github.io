@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Uygar Aral — Geomatics &amp; Cartography</title>
+  <meta name="description" content="Geomatics Engineering portfolio of Uygar Aral — thematic cartography, spatial data visualization, and geodetic computations." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23101312'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%2338b2ac' stroke-width='2'/%3E%3Cellipse cx='16' cy='16' rx='4.5' ry='10' fill='none' stroke='%2338b2ac' stroke-width='1.7'/%3E%3Cline x1='6' y1='16' x2='26' y2='16' stroke='%2338b2ac' stroke-width='1.7'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #101312;
+      --grid: rgba(255, 255, 255, 0.025);
+      --surface: #171b1a;
+      --surface-alt: #1e2422;
+      --border: #2a322f;
+      --text: #eceae4;
+      --muted: #98a19d;
+      --accent: #38b2ac;
+      --accent-warm: #d97757;
+      --accent-soft: rgba(56, 178, 172, 0.12);
+    }
+    [data-theme="light"] {
+      --bg: #f6f4ef;
+      --grid: rgba(16, 19, 18, 0.035);
+      --surface: #ffffff;
+      --surface-alt: #efece4;
+      --border: #dcd7cb;
+      --text: #1c201e;
+      --muted: #5c6560;
+      --accent: #0f766e;
+      --accent-warm: #b45309;
+      --accent-soft: rgba(15, 118, 110, 0.09);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(to right, var(--grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+      background-size: 36px 36px;
+      color: var(--text);
+      line-height: 1.65;
+      transition: background-color 0.25s, color 0.25s;
+    }
+    .container { max-width: 960px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+
+    /* Top Controls */
+    .topbar {
+      display: flex; justify-content: flex-end; align-items: center;
+      margin-bottom: 2.25rem;
+    }
+    .controls { display: flex; gap: 0.5rem; }
+    button {
+      font-family: inherit;
+      background: var(--surface); color: var(--text); border: 1px solid var(--border);
+      padding: 0.45rem 0.9rem; border-radius: 6px; font-size: 0.83rem;
+      font-weight: 500; cursor: pointer; transition: all 0.15s;
+    }
+    button:hover { border-color: var(--accent); color: var(--accent); }
+    button.active {
+      background: var(--accent-soft); border-color: var(--accent); color: var(--accent);
+    }
+
+    /* Hero / Header */
+    .hero {
+      margin-bottom: 3.5rem;
+      padding-left: 1.35rem;
+      border-left: 3px solid var(--accent);
+    }
+    .hero h1 {
+      font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 0.45rem;
+    }
+    .hero .subtitle {
+      font-size: 1.05rem;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 1.15rem;
+    }
+    .hero .bio {
+      max-width: 680px;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+    .skills-row {
+      display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.35rem;
+    }
+    .skill {
+      font-size: 0.8rem;
+      font-weight: 500;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.3rem 0.75rem;
+      border-radius: 6px;
+    }
+
+    /* Section Title */
+    .section-label {
+      display: flex; align-items: center; gap: 0.75rem;
+      font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--muted); margin-bottom: 1.25rem;
+    }
+    .section-label::after {
+      content: ""; flex: 1; height: 1px; background: var(--border);
+    }
+
+    /* Project Showcase */
+    .showcase {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.14);
+    }
+    .showcase-top {
+      padding: 1.75rem;
+      border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: 1.25rem; flex-wrap: wrap;
+    }
+    .showcase-top h2 {
+      font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.35rem;
+    }
+    .meta-line {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--accent-warm);
+    }
+    .header-actions {
+      display: flex; gap: 0.6rem; flex-wrap: wrap;
+    }
+    .repo-btn {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      background: var(--accent); color: #ffffff;
+      text-decoration: none; padding: 0.55rem 1.05rem;
+      border-radius: 6px; font-size: 0.85rem; font-weight: 600;
+      transition: opacity 0.15s;
+    }
+    .repo-btn:hover { opacity: 0.9; }
+    .pdf-btn {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      background: var(--surface-alt); color: var(--text);
+      border: 1px solid var(--border);
+      text-decoration: none; padding: 0.55rem 0.95rem;
+      border-radius: 6px; font-size: 0.85rem; font-weight: 500;
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .pdf-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    .showcase-body { padding: 1.75rem; }
+    .showcase-desc { color: var(--text); margin-bottom: 1.5rem; font-size: 0.96rem; }
+
+    .map-tabs {
+      display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem;
+    }
+    .map-frame {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.5rem;
+      cursor: zoom-in;
+    }
+    .map-frame img {
+      width: 100%; height: auto; display: block; border-radius: 6px;
+    }
+    .legend-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 0.75rem;
+      margin-top: 1.25rem; padding-top: 1rem;
+      border-top: 1px dashed var(--border);
+      font-size: 0.8rem; font-weight: 500; color: var(--muted);
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      display: none; position: fixed; inset: 0; z-index: 999;
+      background: rgba(0, 0, 0, 0.88);
+      justify-content: center; align-items: center;
+      padding: 1.5rem; cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 95vw; max-height: 92vh;
+      border-radius: 6px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    footer {
+      margin-top: 3.5rem; padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1rem;
+      font-size: 0.88rem; color: var(--muted);
+    }
+    .links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+    .links a {
+      color: var(--text); text-decoration: none; font-weight: 500;
+      border-bottom: 1px solid transparent; transition: border-color 0.15s, color 0.15s;
+    }
+    .links a:hover { color: var(--accent); border-color: var(--accent); }
+
+    [data-lang="tr"] .en { display: none; }
+    [data-lang="en"] .tr { display: none; }
+  </style>
+</head>
+<body data-lang="en">
+  <div class="container">
+    <div class="topbar">
+      <div class="controls">
+        <button onclick="toggleLang()">TR / EN</button>
+        <button onclick="toggleTheme()">☀ / ☾</button>
+      </div>
+    </div>
+
+    <header class="hero">
+      <h1>Uygar Aral</h1>
+      <p class="subtitle en">Geomatics Engineering Student • Kocaeli University</p>
+      <p class="subtitle tr">Harita Mühendisliği Öğrencisi • Kocaeli Üniversitesi</p>
+      <p class="bio en">
+        Working on spatial data visualization, thematic cartography, and fundamental geodetic computations. Using QGIS and Python to turn open datasets into clear, well-projected maps.
+      </p>
+      <p class="bio tr">
+        Mekânsal veri görselleştirme, tematik kartografya ve temel jeodezik hesaplamalar üzerine çalışıyorum. Açık veri setlerini QGIS ve Python kullanarak anlaşılır ve doğru projeksiyonlu haritalara dönüştürmeye odaklanıyorum.
+      </p>
+      <div class="skills-row">
+        <span class="skill">QGIS</span>
+        <span class="skill">Python</span>
+        <span class="skill en">Cartography</span>
+        <span class="skill tr">Kartografya</span>
+        <span class="skill en">Geodetic Computations</span>
+        <span class="skill tr">Jeodezik Hesaplamalar</span>
+      </div>
+    </header>
+
+    <div class="section-label">
+      <span class="en">Selected Work</span>
+      <span class="tr">Seçilmiş Çalışma</span>
+    </div>
+
+    <article class="showcase">
+      <div class="showcase-top">
+        <div>
+          <h2>Scientific Research Output in Europe (2026)</h2>
+          <p class="meta-line">QGIS (.qgz / .qpt) • OpenAlex API • Natural Earth 1:50m • EPSG:3035</p>
+        </div>
+        <div class="header-actions">
+          <a id="pdfLink" class="pdf-btn" href="https://github.com/uygararal/europe-scientific-output-2026/blob/main/maps/EN/Europe_Scientific_Output_2026_All_EN.pdf" target="_blank" rel="noopener">
+            <span class="en">PDF Export ↓</span>
+            <span class="tr">PDF Çıktısı ↓</span>
+          </a>
+          <a class="repo-btn" href="https://github.com/uygararal/europe-scientific-output-2026" target="_blank" rel="noopener">
+            <span class="en">View on GitHub ↗</span>
+            <span class="tr">GitHub'da Gör ↗</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="showcase-body">
+        <p class="showcase-desc en">
+          A three-map thematic cartography series examining 2026 scientific research output across European countries. Built with OpenAlex scholarly metadata, country population figures, and Natural Earth 1:50m boundaries in ETRS89-extended / LAEA Europe (EPSG:3035).
+        </p>
+        <p class="showcase-desc tr">
+          Avrupa ülkelerinin 2026 yılı bilimsel araştırma çıktısını inceleyen üç haritalı tematik kartografya serisi. OpenAlex akademik yayın verileri, ülke nüfus değerleri ve Natural Earth 1:50m sınırları kullanılarak ETRS89-extended / LAEA Europe (EPSG:3035) projeksiyonunda hazırlandı.
+        </p>
+
+        <div class="map-tabs">
+          <button id="btn-0" class="active" onclick="selectMap(0)">
+            <span class="en">01 / Total Publications</span>
+            <span class="tr">01 / Toplam Yayın</span>
+          </button>
+          <button id="btn-1" onclick="selectMap(1)">
+            <span class="en">02 / Per 1M Inhabitants</span>
+            <span class="tr">02 / 1M Kişi Başına</span>
+          </button>
+          <button id="btn-2" onclick="selectMap(2)">
+            <span class="en">03 / YoY Growth (2025–2026)</span>
+            <span class="tr">03 / Yıllık Değişim (2025–2026)</span>
+          </button>
+        </div>
+
+        <div class="map-frame" onclick="openLightbox()">
+          <img id="mapImg" src="https://raw.githubusercontent.com/uygararal/europe-scientific-output-2026/main/maps/EN/1_Total_Publications_EN.png" alt="Scientific Research Output in Europe 2026" />
+        </div>
+
+        <div class="legend-footer">
+          <span class="en">Data: OpenAlex &amp; Natural Earth (1:50m) • Click map to zoom</span>
+          <span class="tr">Veri: OpenAlex &amp; Natural Earth (1:50m) • Büyütmek için haritaya tıklayın</span>
+          <span>License: MIT</span>
+        </div>
+      </div>
+    </article>
+
+    <footer>
+      <span>© 2026 Uygar Aral</span>
+      <div class="links">
+        <a href="mailto:uygar.aral01@gmail.com">uygar.aral01@gmail.com</a>
+        <a href="https://github.com/uygararal" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.reddit.com/user/Separate_Working5961/" target="_blank" rel="noopener">Reddit</a>
+        <a href="https://lemmy.world/u/General_Kenobi" target="_blank" rel="noopener">Lemmy</a>
+      </div>
+    </footer>
+  </div>
+
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <img id="lightboxImg" src="" alt="Enlarged map preview" />
+  </div>
+
+  <script>
+    const rawBase = "https://raw.githubusercontent.com/uygararal/europe-scientific-output-2026/main/maps";
+    const blobBase = "https://github.com/uygararal/europe-scientific-output-2026/blob/main/maps";
+    const files = {
+      en: [
+        "EN/1_Total_Publications_EN",
+        "EN/2_Per_Capita_1M_EN",
+        "EN/3_Annual_Change_EN"
+      ],
+      tr: [
+        "TR/1_Toplam_Makale_TR",
+        "TR/2_Kisi_Basi_1M_TR",
+        "TR/3_Yillik_Degisim_TR"
+      ]
+    };
+    const atlasFiles = {
+      en: "EN/Europe_Scientific_Output_2026_All_EN.pdf",
+      tr: "TR/Avrupa_Bilimsel_Yayin_2026_Tum_TR.pdf"
+    };
+    let currentIndex = 0;
+
+    function updateMap() {
+      const lang = document.body.getAttribute('data-lang');
+      const file = files[lang][currentIndex];
+      document.getElementById('mapImg').src = `${rawBase}/${file}.png`;
+      document.getElementById('pdfLink').href = `${blobBase}/${atlasFiles[lang]}`;
+      [0, 1, 2].forEach(i => {
+        document.getElementById(`btn-${i}`).classList.toggle('active', i === currentIndex);
+      });
+    }
+
+    function selectMap(idx) {
+      currentIndex = idx;
+      updateMap();
+    }
+
+    function toggleLang() {
+      const body = document.body;
+      body.setAttribute('data-lang', body.getAttribute('data-lang') === 'en' ? 'tr' : 'en');
+      updateMap();
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      html.setAttribute('data-theme', html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    }
+
+    function openLightbox() {
+      const lb = document.getElementById('lightbox');
+      document.getElementById('lightboxImg').src = document.getElementById('mapImg').src;
+      lb.classList.add('open');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+  </script>
+</body>
+</html>
