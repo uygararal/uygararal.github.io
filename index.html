@@ -113,6 +113,13 @@
       content: ""; flex: 1; height: 1px; background: var(--border);
     }
 
+    /* Projects Stack */
+    .projects-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 2.25rem;
+    }
+
     /* Project Showcase */
     .showcase {
       background: var(--surface);
@@ -204,7 +211,7 @@
       flex-wrap: wrap; gap: 1rem;
       font-size: 0.88rem; color: var(--muted);
     }
-    .links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+    .links { display: flex; gap: 1.35rem; flex-wrap: wrap; }
     .links a {
       color: var(--text); text-decoration: none; font-weight: 500;
       border-bottom: 1px solid transparent; transition: border-color 0.15s, color 0.15s;
@@ -237,6 +244,7 @@
       <div class="skills-row">
         <span class="skill">QGIS</span>
         <span class="skill">Python</span>
+        <span class="skill">GeoPackage</span>
         <span class="skill en">Cartography</span>
         <span class="skill tr">Kartografya</span>
         <span class="skill en">Geodetic Computations</span>
@@ -245,68 +253,126 @@
     </header>
 
     <div class="section-label">
-      <span class="en">Selected Work</span>
-      <span class="tr">Seçilmiş Çalışma</span>
+      <span class="en">Selected Works</span>
+      <span class="tr">Seçilmiş Çalışmalar</span>
     </div>
 
-    <article class="showcase">
-      <div class="showcase-top">
-        <div>
-          <h2>Scientific Research Output in Europe (2026)</h2>
-          <p class="meta-line">QGIS (.qgz / .qpt) • OpenAlex API • Natural Earth 1:50m • EPSG:3035</p>
-        </div>
-        <div class="header-actions">
-          <a id="pdfLink" class="pdf-btn" href="https://github.com/uygararal/europe-scientific-output-2026/blob/main/maps/EN/Europe_Scientific_Output_2026_All_EN.pdf" target="_blank" rel="noopener">
-            <span class="en">PDF Export ↓</span>
-            <span class="tr">PDF Çıktısı ↓</span>
-          </a>
-          <a class="repo-btn" href="https://github.com/uygararal/europe-scientific-output-2026" target="_blank" rel="noopener">
-            <span class="en">View on GitHub ↗</span>
-            <span class="tr">GitHub'da Gör ↗</span>
-          </a>
-        </div>
-      </div>
-
-      <div class="showcase-body">
-        <p class="showcase-desc en">
-          A three-map thematic cartography series examining 2026 scientific research output across European countries. Built with OpenAlex scholarly metadata, country population figures, and Natural Earth 1:50m boundaries in ETRS89-extended / LAEA Europe (EPSG:3035).
-        </p>
-        <p class="showcase-desc tr">
-          Avrupa ülkelerinin 2026 yılı bilimsel araştırma çıktısını inceleyen üç haritalı tematik kartografya serisi. OpenAlex akademik yayın verileri, ülke nüfus değerleri ve Natural Earth 1:50m sınırları kullanılarak ETRS89-extended / LAEA Europe (EPSG:3035) projeksiyonunda hazırlandı.
-        </p>
-
-        <div class="map-tabs">
-          <button id="btn-0" class="active" onclick="selectMap(0)">
-            <span class="en">01 / Total Publications</span>
-            <span class="tr">01 / Toplam Yayın</span>
-          </button>
-          <button id="btn-1" onclick="selectMap(1)">
-            <span class="en">02 / Per 1M Inhabitants</span>
-            <span class="tr">02 / 1M Kişi Başına</span>
-          </button>
-          <button id="btn-2" onclick="selectMap(2)">
-            <span class="en">03 / YoY Growth (2025–2026)</span>
-            <span class="tr">03 / Yıllık Değişim (2025–2026)</span>
-          </button>
+    <div class="projects-stack">
+      <!-- Project 1: Turkey Groundwater Mapping -->
+      <article class="showcase">
+        <div class="showcase-top">
+          <div>
+            <h2>Spatial Analysis of Groundwater Resources in Turkey (2026)</h2>
+            <p class="meta-line">QGIS (.qgz / .qpt) • OpenStreetMap • WHYMAP / BGR • geoBoundaries • EPSG:5254</p>
+          </div>
+          <div class="header-actions">
+            <a id="pdfLink-gw" class="pdf-btn" href="https://github.com/uygararal/turkey-groundwater-mapping/blob/main/maps/en/00_turkey_groundwater_en_all.pdf" target="_blank" rel="noopener">
+              <span class="en">PDF Export ↓</span>
+              <span class="tr">PDF Çıktısı ↓</span>
+            </a>
+            <a class="repo-btn" href="https://github.com/uygararal/turkey-groundwater-mapping" target="_blank" rel="noopener">
+              <span class="en">View on GitHub ↗</span>
+              <span class="tr">GitHub'da Gör ↗</span>
+            </a>
+          </div>
         </div>
 
-        <div class="map-frame" onclick="openLightbox()">
-          <img id="mapImg" src="https://raw.githubusercontent.com/uygararal/europe-scientific-output-2026/main/maps/EN/1_Total_Publications_EN.png" alt="Scientific Research Output in Europe 2026" />
+        <div class="showcase-body">
+          <p class="showcase-desc en">
+            A three-map hydrogeological and spatial analysis series examining recorded springs, water wells, and aquifer productivity basins across Turkey. Built with OpenStreetMap features, WHYMAP aquifer polygons, and geoBoundaries provincial data in TUREF / TM30 (EPSG:5254).
+          </p>
+          <p class="showcase-desc tr">
+            Türkiye genelindeki doğal su kaynaklarını, su kuyularını ve hidrojeolojik akifer verimlilik havzalarını inceleyen üç haritalı mekânsal analiz serisi. OpenStreetMap verileri, WHYMAP akifer poligonları ve geoBoundaries il sınırları kullanılarak TUREF / TM30 (EPSG:5254) projeksiyonunda hazırlandı.
+          </p>
+
+          <div class="map-tabs">
+            <button id="gw-btn-0" class="active" onclick="selectMap('gw', 0)">
+              <span class="en">01 / Aquifer Basins &amp; Wells</span>
+              <span class="tr">01 / Akifer Havzaları ve Kuyular</span>
+            </button>
+            <button id="gw-btn-1" onclick="selectMap('gw', 1)">
+              <span class="en">02 / Kernel Density</span>
+              <span class="tr">02 / Mekânsal Yoğunluk</span>
+            </button>
+            <button id="gw-btn-2" onclick="selectMap('gw', 2)">
+              <span class="en">03 / By Province</span>
+              <span class="tr">03 / İl Bazlı Dağılım</span>
+            </button>
+          </div>
+
+          <div class="map-frame" onclick="openLightbox('gw')">
+            <img id="mapImg-gw" src="https://raw.githubusercontent.com/uygararal/turkey-groundwater-mapping/main/maps/en/01_turkey_groundwater_aquifer_basins_en.png" alt="Spatial Analysis of Groundwater Resources in Turkey 2026" />
+          </div>
+
+          <div class="legend-footer">
+            <span class="en">Data: OpenStreetMap &amp; WHYMAP / BGR • Click map to zoom</span>
+            <span class="tr">Veri: OpenStreetMap &amp; WHYMAP / BGR • Büyütmek için haritaya tıklayın</span>
+            <span>License: MIT</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 2: Europe Scientific Output -->
+      <article class="showcase">
+        <div class="showcase-top">
+          <div>
+            <h2>Scientific Research Output in Europe (2026)</h2>
+            <p class="meta-line">QGIS (.qgz / .qpt) • OpenAlex API • Natural Earth 1:50m • EPSG:3035</p>
+          </div>
+          <div class="header-actions">
+            <a id="pdfLink-eu" class="pdf-btn" href="https://github.com/uygararal/europe-scientific-output-2026/blob/main/maps/EN/Europe_Scientific_Output_2026_All_EN.pdf" target="_blank" rel="noopener">
+              <span class="en">PDF Export ↓</span>
+              <span class="tr">PDF Çıktısı ↓</span>
+            </a>
+            <a class="repo-btn" href="https://github.com/uygararal/europe-scientific-output-2026" target="_blank" rel="noopener">
+              <span class="en">View on GitHub ↗</span>
+              <span class="tr">GitHub'da Gör ↗</span>
+            </a>
+          </div>
         </div>
 
-        <div class="legend-footer">
-          <span class="en">Data: OpenAlex &amp; Natural Earth (1:50m) • Click map to zoom</span>
-          <span class="tr">Veri: OpenAlex &amp; Natural Earth (1:50m) • Büyütmek için haritaya tıklayın</span>
-          <span>License: MIT</span>
+        <div class="showcase-body">
+          <p class="showcase-desc en">
+            A three-map thematic cartography series examining 2026 scientific research output across European countries. Built with OpenAlex scholarly metadata, country population figures, and Natural Earth 1:50m boundaries in ETRS89-extended / LAEA Europe (EPSG:3035).
+          </p>
+          <p class="showcase-desc tr">
+            Avrupa ülkelerinin 2026 yılı bilimsel araştırma çıktısını inceleyen üç haritalı tematik kartografya serisi. OpenAlex akademik yayın verileri, ülke nüfus değerleri ve Natural Earth 1:50m sınırları kullanılarak ETRS89-extended / LAEA Europe (EPSG:3035) projeksiyonunda hazırlandı.
+          </p>
+
+          <div class="map-tabs">
+            <button id="eu-btn-0" class="active" onclick="selectMap('eu', 0)">
+              <span class="en">01 / Total Publications</span>
+              <span class="tr">01 / Toplam Yayın</span>
+            </button>
+            <button id="eu-btn-1" onclick="selectMap('eu', 1)">
+              <span class="en">02 / Per 1M Inhabitants</span>
+              <span class="tr">02 / 1M Kişi Başına</span>
+            </button>
+            <button id="eu-btn-2" onclick="selectMap('eu', 2)">
+              <span class="en">03 / YoY Growth (2025–2026)</span>
+              <span class="tr">03 / Yıllık Değişim (2025–2026)</span>
+            </button>
+          </div>
+
+          <div class="map-frame" onclick="openLightbox('eu')">
+            <img id="mapImg-eu" src="https://raw.githubusercontent.com/uygararal/europe-scientific-output-2026/main/maps/EN/1_Total_Publications_EN.png" alt="Scientific Research Output in Europe 2026" />
+          </div>
+
+          <div class="legend-footer">
+            <span class="en">Data: OpenAlex &amp; Natural Earth (1:50m) • Click map to zoom</span>
+            <span class="tr">Veri: OpenAlex &amp; Natural Earth (1:50m) • Büyütmek için haritaya tıklayın</span>
+            <span>License: MIT</span>
+          </div>
         </div>
-      </div>
-    </article>
+      </article>
+    </div>
 
     <footer>
       <span>© 2026 Uygar Aral</span>
       <div class="links">
-        <a href="mailto:uygar.aral01@gmail.com">uygar.aral01@gmail.com</a>
+        <a href="mailto:uygar.aral@proton.me">uygar.aral@proton.me</a>
         <a href="https://github.com/uygararal" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://bsky.app/profile/uygararal.bsky.social" target="_blank" rel="noopener">Bluesky</a>
         <a href="https://www.reddit.com/user/Separate_Working5961/" target="_blank" rel="noopener">Reddit</a>
         <a href="https://lemmy.world/u/General_Kenobi" target="_blank" rel="noopener">Lemmy</a>
       </div>
@@ -318,45 +384,71 @@
   </div>
 
   <script>
-    const rawBase = "https://raw.githubusercontent.com/uygararal/europe-scientific-output-2026/main/maps";
-    const blobBase = "https://github.com/uygararal/europe-scientific-output-2026/blob/main/maps";
-    const files = {
-      en: [
-        "EN/1_Total_Publications_EN",
-        "EN/2_Per_Capita_1M_EN",
-        "EN/3_Annual_Change_EN"
-      ],
-      tr: [
-        "TR/1_Toplam_Makale_TR",
-        "TR/2_Kisi_Basi_1M_TR",
-        "TR/3_Yillik_Degisim_TR"
-      ]
+    const projects = {
+      gw: {
+        rawBase: "https://raw.githubusercontent.com/uygararal/turkey-groundwater-mapping/main/maps",
+        blobBase: "https://github.com/uygararal/turkey-groundwater-mapping/blob/main/maps",
+        files: {
+          en: [
+            "en/01_turkey_groundwater_aquifer_basins_en",
+            "en/02_turkey_groundwater_density_en",
+            "en/03_turkey_groundwater_by_province_en"
+          ],
+          tr: [
+            "tr/01_turkiye_yeralti_sulari_akifer_havzalari_tr",
+            "tr/02_turkiye_yeralti_sulari_yogunluk_tr",
+            "tr/03_turkiye_yeralti_sulari_il_bazli_tr"
+          ]
+        },
+        atlasFiles: {
+          en: "en/00_turkey_groundwater_en_all.pdf",
+          tr: "tr/00_turkiye_yeralti_sulari_tr_all.pdf"
+        },
+        currentIndex: 0
+      },
+      eu: {
+        rawBase: "https://raw.githubusercontent.com/uygararal/europe-scientific-output-2026/main/maps",
+        blobBase: "https://github.com/uygararal/europe-scientific-output-2026/blob/main/maps",
+        files: {
+          en: [
+            "EN/1_Total_Publications_EN",
+            "EN/2_Per_Capita_1M_EN",
+            "EN/3_Annual_Change_EN"
+          ],
+          tr: [
+            "TR/1_Toplam_Makale_TR",
+            "TR/2_Kisi_Basi_1M_TR",
+            "TR/3_Yillik_Degisim_TR"
+          ]
+        },
+        atlasFiles: {
+          en: "EN/Europe_Scientific_Output_2026_All_EN.pdf",
+          tr: "TR/Avrupa_Bilimsel_Yayin_2026_Tum_TR.pdf"
+        },
+        currentIndex: 0
+      }
     };
-    const atlasFiles = {
-      en: "EN/Europe_Scientific_Output_2026_All_EN.pdf",
-      tr: "TR/Avrupa_Bilimsel_Yayin_2026_Tum_TR.pdf"
-    };
-    let currentIndex = 0;
 
-    function updateMap() {
+    function updateProject(key) {
       const lang = document.body.getAttribute('data-lang');
-      const file = files[lang][currentIndex];
-      document.getElementById('mapImg').src = `${rawBase}/${file}.png`;
-      document.getElementById('pdfLink').href = `${blobBase}/${atlasFiles[lang]}`;
+      const proj = projects[key];
+      const file = proj.files[lang][proj.currentIndex];
+      document.getElementById(`mapImg-${key}`).src = `${proj.rawBase}/${file}.png`;
+      document.getElementById(`pdfLink-${key}`).href = `${proj.blobBase}/${proj.atlasFiles[lang]}`;
       [0, 1, 2].forEach(i => {
-        document.getElementById(`btn-${i}`).classList.toggle('active', i === currentIndex);
+        document.getElementById(`${key}-btn-${i}`).classList.toggle('active', i === proj.currentIndex);
       });
     }
 
-    function selectMap(idx) {
-      currentIndex = idx;
-      updateMap();
+    function selectMap(key, idx) {
+      projects[key].currentIndex = idx;
+      updateProject(key);
     }
 
     function toggleLang() {
       const body = document.body;
       body.setAttribute('data-lang', body.getAttribute('data-lang') === 'en' ? 'tr' : 'en');
-      updateMap();
+      Object.keys(projects).forEach(updateProject);
     }
 
     function toggleTheme() {
@@ -364,9 +456,9 @@
       html.setAttribute('data-theme', html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
     }
 
-    function openLightbox() {
+    function openLightbox(key) {
       const lb = document.getElementById('lightbox');
-      document.getElementById('lightboxImg').src = document.getElementById('mapImg').src;
+      document.getElementById('lightboxImg').src = document.getElementById(`mapImg-${key}`).src;
       lb.classList.add('open');
     }
 
